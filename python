@@ -1,0 +1,38 @@
+import streamlit as st
+from PIL import Image
+
+st.set_page_config(page_title="Visagismo Digital", layout="centered")
+
+st.title("🎨 Consultoria de Visagismo Digital")
+st.markdown("---")
+
+# Upload da Imagem
+uploaded_file = st.file_uploader("Suba uma foto do rosto (frente)", type=["jpg", "jpeg", "png"])
+
+if uploaded_file is not None:
+    image = Image.open(uploaded_file)
+    st.image(image, caption='Imagem carregada', use_container_width=True)
+    
+    st.subheader("🔍 Análise Facial")
+    
+    # Simulando a análise com colunas
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        formato = st.selectbox("Formato de Rosto Detectado:", ["Oval", "Quadrado", "Redondo", "Coração", "Diamante"])
+        st.info(f"O rosto **{formato}** transmite estabilidade e força.")
+
+    with col2:
+        temperamento = st.select_slider("Temperamento Dominante:", ["Sanguíneo", "Colérico", "Melancólico", "Fleumático"])
+        st.write(f"Foco em: **{temperamento}**")
+
+    st.markdown("---")
+    st.subheader("💡 Sugestões de Estilo")
+    
+    # Lógica simples de recomendação
+    if formato == "Redondo":
+        st.success("Cortes recomendados: Linhas retas e fios desfiados para alongar.")
+    elif formato == "Quadrado":
+        st.success("Cortes recomendados: Camadas suaves para suavizar as linhas da mandíbula.")
+    else:
+        st.success("Cortes recomendados: Equilíbrio de volume nas laterais.")
